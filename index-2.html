@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TILT AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101510;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+header {
+  background: #19251b;
+  padding: 25px;
+  border-bottom: 2px solid #54ff76;
+}
+
+h1 {
+  color: #54ff76;
+  font-size: 35px;
+}
+
+.robot {
+  font-size: 90px;
+  margin-top: 60px;
+}
+
+button {
+  background: #54ff76;
+  color: black;
+  border: none;
+  border-radius: 15px;
+  padding: 18px;
+  width: 85%;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+#estado {
+  color: #54ff76;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TILT AI</h1>
+<p>Tu entrenador de Clash Royale</p>
+</header>
+
+<div class="robot">🤖</div>
+
+<h2>¿Qué onda, campeón?</h2>
+
+<p id="estado">● SISTEMA PREPARADO</p>
+
+<button onclick="probarVoz()">
+🔊 PROBAR VOZ
+</>
+
+<script>
+
+function probarVoz() {
+  document.getElementById("estado").textContent = "PROBANDO SISTEMA DE VOZ";
+  const texto = "Qué onda, cabrón. Soy TILT AI. Prepárate para dejar de regalar copas.";
+
+  const voz = new SpeechSynthesisUtterance(texto);
+
+  voz.lang = "es-MX";
+  voz.rate = 1;
+  voz.pitch = 0.8;
+
+  speechSynthesis.speak(voz);
+
+  document.getElementById("estado").textContent =
+  "● TILT AI ESTÁ HABLANDO";
+
+}
+
+</script>
+
+</body>
+</html>
